@@ -1,7 +1,7 @@
 const jwt = require("jsonwebtoken");
 const User = require("../models/userModel.js");
 const asyncHandler = require("express-async-handler");
-const JWT_SECRET = "secret";
+const { JWT_SECRET } = require("../config/env");
 const protect = asyncHandler(async (req, res, next) => {
   let token;
 

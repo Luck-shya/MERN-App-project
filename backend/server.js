@@ -1,13 +1,12 @@
 const express = require("express");
 const connectDB = require("./config/db");
-const dotenv = require("dotenv");
+const { PORT } = require("./config/env");
 const userRoutes = require("./routes/userRoutes");
 const chatRoutes = require("./routes/chatRoutes");
 const messageRoutes = require("./routes/messageRoutes");
 const { notFound, errorHandler } = require("./middleware/errorMiddleware");
 const path = require("path");
 const colors = require("colors");
-dotenv.config();
 connectDB();
 const app = express();
 
@@ -36,8 +35,6 @@ if (NODE_ENV === "production") {
 // Error Handling middlewares
 app.use(notFound);
 app.use(errorHandler);
-
-const PORT = process.env.PORT;
 
 const server = app.listen(
   PORT,

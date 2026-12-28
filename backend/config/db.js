@@ -1,11 +1,9 @@
 const mongoose = require("mongoose");
-const dotenv = require("dotenv");
+const { MONGO_URI } = require("./env");
 
-const uri =
-  "mongodb+srv://stutikhandelwal:Stuti6232@cluster0.8wjdvgo.mongodb.net/MentalHealth";
 const connectDB = async () => {
   try {
-    const conn = await mongoose.connect(uri, {
+    const conn = await mongoose.connect(MONGO_URI, {
       useFindAndModify: false,
       useUnifiedTopology: true,
       useNewUrlParser: true,
